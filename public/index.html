@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deadlock Tactical Map</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/konva@9/konva.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="sidebar">
+        <div class="header">
+            <h2>Tactical Map</h2>
+        </div>
+
+        <button class="accordion active" onclick="toggleAccordion('tools')">
+            <i class="fas fa-tools"></i> Drawing Tools
+            <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div id="panel-tools" class="panel" style="display: block;">
+            
+            <div class="toolbar-grid">
+                <button onclick="setTool('brush')" class="tool-btn active" id="tool-brush" title="Brush"><i class="fas fa-paint-brush"></i></button>
+                <button onclick="setTool('rect')" class="tool-btn" id="tool-rect" title="Rectangle"><i class="far fa-square"></i></button>
+                <button onclick="setTool('circle')" class="tool-btn" id="tool-circle" title="Circle"><i class="far fa-circle"></i></button>
+                <button onclick="setTool('eraser')" class="tool-btn" id="tool-eraser" title="Eraser (Click line/marker to delete)"><i class="fas fa-eraser"></i></button>
+            </div>
+
+            <div class="section-label">Brush Size: <span id="brush-val">5px</span></div>
+            <input type="range" id="brush-size" min="2" max="50" value="5">
+
+            <div class="section-label">Colors</div>
+            <div class="color-palette">
+                <div class="swatch" style="background:#ffffff" onclick="setColor('#ffffff')"></div>
+                <div class="swatch" style="background:#ff3b30" onclick="setColor('#ff3b30')"></div>
+                <div class="swatch" style="background:#4cd964" onclick="setColor('#4cd964')"></div>
+                <div class="swatch" style="background:#2962ff" onclick="setColor('#2962ff')"></div>
+                <div class="swatch" style="background:#ffcc00" onclick="setColor('#ffcc00')"></div>
+                <div class="swatch" style="background:#000000" onclick="setColor('#000000')"></div>
+                
+                <div class="swatch-picker-container">
+                    <input type="color" id="color-picker" value="#ffffff">
+                    <i class="fas fa-eye-dropper"></i>
+                </div>
+            </div>
+            
+            <button onclick="clearBoard()" class="danger-btn" style="margin-top:20px">CLEAR ALL</button>
+        </div>
+
+        <button class="accordion" onclick="toggleAccordion('heroes')">
+            <i class="fas fa-users"></i> Heroes
+            <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div id="panel-heroes" class="panel">
+            
+            <div class="section-label" style="color: #2962ff;">THE ARCHMOTHER</div>
+            <div id="slots-archmother" class="slot-container">
+                </div>
+
+            <div class="section-label" style="color: #ff9100; margin-top:20px;">THE HIDDEN KING</div>
+            <div id="slots-hiddenking" class="slot-container">
+                </div>
+
+            <div class="control-row" style="margin-top:20px; border-top:1px solid #333; padding-top:10px;">
+                <label>Marker Size:</label>
+                <input type="range" id="marker-scale" min="0.5" max="2.0" step="0.1" value="1.0">
+            </div>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+    
+    <script src="client.js"></script>
+</body>
+</html>
